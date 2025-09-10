@@ -1,0 +1,19 @@
+<?php
+include 'connection.php';
+$id = $_GET["ID"];
+
+$query = "SELECT * FROM supplier WHERE PK_Supplier_ID  = '$id'";
+$result = mysqli_query($conn, $query);
+$row = mysqli_fetch_assoc($result);
+
+$sql = "DELETE FROM supplier WHERE PK_Supplier_ID = '$id'";
+$result = mysqli_query($conn, $sql);
+
+if($result){
+    header('location:suppliers.php');
+    exit();
+}else{
+    echo ":( agoeis";
+}
+
+?>
